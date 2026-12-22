@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;connect-src 'none';form-action 'none';base-uri 'none'">
+<title>商掌柜 · 单品报价速算</title>
+<style>
+:root{--bg:#f4f5ef;--paper:#fff;--text:#122d34;--muted:#586b70;--line:#dce4df;--green:#056454;--deep:#103e39;--mint:#dbf4e7;--soft:#ecf5f0;--warn:#994712;--red:#ac312c}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1130px;margin:auto;padding:26px clamp(14px,4vw,44px) 40px}
+header,.bar,.brand,.fact,.tools,.subline,.subtitle,.pair{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{padding-bottom:23px;border-bottom:1px solid #d2ddd6}
+.brand{font-size:20px;font-weight:700;letter-spacing:1px;gap:10px}.brand svg{width:33px;height:33px}h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,32px);line-height:1.25;letter-spacing:-.6px}
+.bar{margin:25px 0 21px;flex-wrap:wrap}.bar p{margin-top:6px}
+.tools{gap:8px;flex-wrap:wrap}small,p,summary,footer{color:var(--muted);font-size:13px}summary{cursor:pointer;font-weight:600;color:var(--green)}
+button,select,input{font:inherit;color:inherit;height:42px;border:1px solid #cbd7d1;background:#fff;border-radius:9px;padding:0 11px;min-width:0}
+button{cursor:pointer;font-size:14px;font-weight:600;white-space:nowrap}button:hover{border-color:var(--green);color:var(--green)}button.solid{color:#fff;background:var(--green);border-color:var(--green)}
+button:disabled{opacity:.5;cursor:default}button.solid:hover{background:var(--deep)}
+input,select{width:100%;display:block;margin-top:5px;font-size:16px;padding:0 10px;line-height:1.25}
+input:focus,select:focus,button:focus-visible{outline:3px solid #a1ddc9;outline-offset:2px}input:invalid{background:#fff5f1}
+.grid{display:grid;grid-template-columns:1fr 1.04fr;gap:20px;align-items:start}
+.box{background:white;border:1px solid var(--line);padding:23px;border-radius:18px;min-width:0}
+h2{font-size:17px;font-weight:700}label{display:block;color:#304950;font-size:13px;font-weight:500;min-width:0}label input{color:#142f37}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 14px;margin-top:15px}
+.wide{grid-column:1/-1}.fieldtitle{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+details{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+.badge{font-size:12px;padding:4px 10px;border-radius:20px;background:var(--soft);color:var(--green);font-weight:600}
+.hero{background:var(--deep);color:#fff;padding:23px;border-radius:18px 18px 0 0}
+.hero small,.hero p{color:#d2e9e5}.amount{line-height:1.3;margin:5px 0 7px;overflow-wrap:anywhere;font-size:clamp(29px,4.2vw,43px);font-weight:650;letter-spacing:-1px}
+.pair{margin-top:16px;border-top:1px solid #41716a;padding-top:14px;align-items:stretch}
+.pair>div{flex:1;min-width:0;overflow-wrap:anywhere}.pair b{font-size:22px;font-weight:600;display:block}
+.pair>div+div{border-left:1px solid #41716a;padding-left:17px}
+.results{overflow:hidden;padding:0}.inside{padding:20px 22px}
+.fact{padding:7px 0;color:var(--muted);font-size:14px}.fact b{color:var(--text);text-align:right;overflow-wrap:anywhere;max-width:68%}
+.notice{padding:15px 17px;border-radius:12px;background:var(--soft);color:var(--green);margin:10px 0 16px}
+.notice.warn{color:var(--warn);background:#fff4e6}.notice.bad{color:var(--red);background:#fff0ee}
+.notice strong,.notice span{display:block;overflow-wrap:anywhere}.notice strong{font-size:17px}
+.notice span{font-size:14px;margin-top:4px}.badge.light{background:#286157;color:#e1f9ee}
+footer{margin-top:22px;line-height:1.8}footer p{margin-top:7px}#export{width:100%;margin-top:14px}
+.guide{margin:18px 0 0;background:#fff;border:1px solid var(--line);padding:14px 20px;border-radius:12px}
+.guide p{margin-top:8px}.guide code{font-size:13px;background:var(--soft);padding:2px 5px;overflow-wrap:anywhere}
+[hidden]{display:none!important}#err{padding:24px;color:var(--red)}#err p{margin-top:8px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.box:not(.results){padding:18px}header{padding-bottom:14px}.bar{margin:18px 0}.brand{font-size:18px}header small{font-size:12px}.inside{padding:17px}}
+@media(max-width:380px){.fields{gap:10px 8px}label{font-size:12px}.hero{padding:17px}}
+@media print{body{background:#fff}header,.tools,.guide,#export{display:none}main{padding:0}.grid{grid-template-columns:1fr 1fr}.hero{background:#fff;color:#123}.hero small,.hero p{color:#345}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#075f50"/><path d="M9 10h18l2 6H7zm1 9h16v8H10z" fill="#def5d5"/><path d="M15 19h6v8h-6z" fill="#075f50"/></svg>商掌柜</div><small>离线速算 · 人民币 · 内部使用</small></header>
+<div class="bar"><div><h1>这笔订单，报多少合适？</h1><p>填入单品成本，立即查看开价和还价后的利润。</p></div><div class="tools"><button id="sample">试算保温杯</button><button id="clear">清空重填</button></div></div>
+<noscript>请用支持 JavaScript 的浏览器打开本文件。</noscript>
+<div class="grid">
+<section class="box" id="inputs">
+<div class="subtitle"><h2>订单与成本</h2><span id="demo" class="badge">示例数据</span></div>
+<div class="fields">
+<label>商品名称<input id="name" maxlength="60" value="保温杯"></label>
+<label>销售数量（件）<input id="qty" inputmode="numeric" value="3000"></label>
+<label>进货价（元/包）<input id="cost" inputmode="decimal" value="8.5"></label>
+<label>每包件数（按件进填 1）<input id="pack" inputmode="numeric" value="1"></label>
+<label>每件包装费（元）<input id="wrap" inputmode="decimal" value="0.6"></label>
+<label>整单运费（元）<input id="ship" inputmode="decimal" value="1200"></label>
+</div>
+<h2 class="fieldtitle">报价条件</h2>
+<div class="fields">
+<label>目标口径<select id="mode"><option value="margin">销售利润率</option><option value="markup">成本加成率</option></select></label>
+<label>目标比例（%）<input id="target" inputmode="decimal" value="20"></label>
+<label>预留让价（%）<input id="reserve" inputmode="decimal" value="5"></label>
+<label>客户还价（元/件，选填）<input id="bid" inputmode="decimal" value="10.80"></label>
+</div>
+<details id="more"><summary>损耗、平台费、其他费用与单价精度</summary>
+<div class="fields">
+<label>预计采购损耗（%）<input id="loss" inputmode="decimal" value="0"></label>
+<label>销售扣费（%）<input id="fee" inputmode="decimal" value="0"></label>
+<label>其他每件费用（元）<input id="extra" inputmode="decimal" value="0"></label>
+<label>其他一次性费用（元）<input id="fixed" inputmode="decimal" value="0"></label>
+<label class="wide">单价小数位<select id="places"><option value="2">2 位 · 精确到分</option><option value="3">3 位</option><option value="4">4 位</option><option value="5">5 位</option><option value="6">6 位</option></select></label>
+</div></details>
+</section>
+<section class="box results" aria-live="polite">
+<div id="err" hidden><strong>需要补充</strong><p id="reason"></p></div>
+<div id="values">
+<div class="hero">
+<div class="subline"><small>建议开价 · 每件</small><span id="state" class="badge light"></span></div>
+<div class="amount" id="ask"></div><p id="close"></p>
+<div class="pair"><div><small>目标成交价</small><b id="min"></b></div><div><small>保本参考价</small><b id="floor"></b></div></div>
+</div>
+<div class="inside">
+<div class="fact">已知成本<b id="total"></b></div>
+<div class="fact">按开价成交的总额<b id="sales"></b></div>
+<div class="fact">预计订单利润<b id="gain"></b></div>
+<div class="fact">销售利润率 / 成本加成率<b id="rates"></b></div>
+<div class="notice" id="verdict"><strong id="judge"></strong><span id="result"></span><span id="how"></span></div>
+<p id="detail"></p><button id="export" class="solid">保存内部订单，交给助手继续报价</button>
+</div>
+</div>
+</section>
+</div>
+<details class="guide"><summary>如何安装和使用完整的报价助手</summary>
+<p>在支持 Agent Skills 的平台导入安装包。如果平台要求目录，先解压，选择含有 <code>SKILL.md</code> 的 <code>smart-quotation</code> 目录。保留同级脚本和资料。无需通用联网插件或额外 API 密钥。</p>
+<p>对助手说“按这笔订单测算 500、1000、3000 件三个数量的报价，再给我客户看的中文报价草稿”。也可以直接上传这里保存的订单文件，说明哪些费用会随数量变化。</p>
+<p>完整计算需要宿主可运行 Python 3.9 或更新版本。仅能对话的平台可按规则整理信息。离线速算在本浏览器执行，不联网，不保存输入历史。导出的 JSON 含成本，不能直接发给客户。</p></details>
+<footer><p>速算范围为单款、同一币种和统一计价口径。整包进货时，余货也计入本单。佣金按整单销售额收取。未另计税费和未填费用。报价、还价均按每件计算。</p>
+<p>销售利润率 = 订单利润 ÷ 销售额。成本加成率 = 订单利润 ÷ 已知成本。金额按行四舍五入至分。多款混批、外币、分档运费或额外税率请用完整助手。</p></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), set=(id,v)=>{el(id).textContent=v};
+const scale=1000000n, one=1000000n, ceil=(a,b)=>(a+b-1n)/b;
+function round(a,b){return a<0n?-round(-a,b):(2n*a+b)/(2n*b)}
+function fixed(n,d){const s=(n<0n?-n:n).toString().padStart(d+1,'0');return (n<0n?'-':'')+(d?s.slice(0,-d)+'.'+s.slice(-d):s)}
+function yuan(n,d=2){const [a,b]=fixed(n,d).split('.');return '¥'+a.replace(/\B(?=(\d{3})+(?!\d))/g,',')+'.'+b}
+const rate=(a,b)=>b===0n?'—':fixed(round(a*10000n,b),2)+'%';
+function val(id,s,dec=6,allowZero=true){
+ const r=el(id).value.trim();
+ const m=r.match(/^(\d{1,10})(?:\.(\d{1,6}))?$/);
+ if(!m||(m[2]||'').length>dec) throw Error(s+'请填非负数字'+(dec?'，最多 '+dec+' 位小数。':'，请用整数。'));
+ const n=BigInt(m[1])*10n**BigInt(dec)+BigInt((m[2]||'').padEnd(dec,'0')||0);
+ if(!allowZero&&!n)throw Error(s+'要大于零。');
+ if(dec===0&&n>1000000000n)throw Error(s+'不能超过10亿。');
+ return n
+}
+let payload;
+function run(){
+ payload=null;
+ try{
+  const q=val('qty','销售数量',0,false),p=val('pack','每包件数',0,false),c=val('cost','进货价'),w=val('wrap','包装费'),u=val('extra','其他每件费用'),s=val('ship','运费'),f=val('fixed','固定费用');
+  const fee=val('fee','平台费率',4),loss=val('loss','损耗率',4),m=val('target','目标比例',4),r=val('reserve','让价幅度',4),isMargin=el('mode').value==='margin',d=Number(el('places').value),k=10n**BigInt(d);
+  if(r>=one||loss>=one||fee>=one)throw Error('损耗、让价和费率均需低于 100%。');
+  if(isMargin&&m+fee>=one)throw Error('目标销售利润率和销售扣费率合计需低于 100%。');
+  if(m>=100n*one)throw Error('成本加成率需小于 10000%。');
+  const packs=ceil(q*one,(one-loss)*p);
+  if(packs>1000000000n)throw Error('所需采购量超过10亿包，请核对损耗。');
+  const C=round((packs*c+(w+u)*q+s+f)*100n,scale);
+  if(C<=0n)throw Error('请补充本单成本，金额至少为 0.01 元。');
+  const settle=t=>{const sale=round(t*q*100n,k),deduct=round(sale*fee,one),gain=sale-C-deduct;
+    const enough=isMargin?gain*one>=m*sale:gain*one>=m*C;
+    return {sale,deduct,gain,enough}};
+  function seek(x,floorOnly){
+   for(let i=0;i<10000;i++){
+    const v=settle(x);
+    if(floorOnly?v.gain>=0n:v.enough)return x;
+    const next=ceil((2n*v.sale+1n)*k,200n*q);x=next>x?next:x+1n
+   }
+   throw Error('请检查费率或提高单价精度。')
+  }
+  const b=seek(ceil(C*k*one,100n*q*(one-fee)),true),t=seek(ceil(C*k*(isMargin?one:one+m),100n*q*(isMargin?one-fee-m:one-fee)),false);
+  let a=ceil(t*one,one-r),close=0n;
+  for(let i=0;i<=10000;i++){
+   if(i===10000)throw Error('折后精度不足，请调整报价位数。');
+   close=round(a*(one-r),one);
+   if(close>=t&&settle(close).enough&&settle(a).enough)break;
+   a=ceil((close+1n)*one,one-r);
+  }
+  const offer=settle(a),num=id=>el(id).value.trim();
+  set('ask',yuan(a,d));set('min',yuan(t,d));set('floor',yuan(b,d));set('state',num('qty')+' 件');
+  set('close','让价 '+num('reserve')+'% 后为 '+yuan(close,d)+' / 件，仍达到目标。');
+  set('total',yuan(C));set('sales',yuan(offer.sale));set('gain',yuan(offer.gain));set('rates',rate(offer.gain,offer.sale)+' / '+rate(offer.gain,C));
+  el('verdict').hidden=!num('bid');
+  if(num('bid')){
+   const bid=val('bid','客户还价',d),v=settle(bid);
+   const cap=isMargin?v.sale-v.deduct-ceil(v.sale*m,one):(v.sale-v.deduct)*one/(one+m);
+   el('verdict').className='notice '+(v.enough?'':v.gain<0n?'bad':'warn');
+   set('judge',v.enough?'客户还价已达标':v.gain<0n?'接受还价会亏损':'接受还价未达标');
+   set('result','按 '+yuan(bid,d)+' 成交，'+(v.gain<0n?'亏损 '+yuan(-v.gain):'预计赚 '+yuan(v.gain))+'，销售利润率 '+rate(v.gain,v.sale)+'。');
+   set('how',v.enough?'已覆盖当前目标，仍需核实未填费用。':cap<0n?'当前还价无法覆盖所需费用。':'若坚持这个价格，整单至少需降本 '+yuan(C-cap)+'。');
+  }
+  set('detail','需要采购 '+packs+' 包，共 '+packs*p+' 件。按开价成交扣费 '+yuan(offer.deduct)+'。');
+  const item={name:num('name')||'未命名商品',unit:'件',qty:num('qty'),pack:num('pack'),cost:num('cost'),loss:num('loss')+'%',unit_costs:{'包装':num('wrap'),'其他':num('extra')},fixed:{'运费':num('ship'),'其他固定':num('fixed')}};
+  if(num('bid'))item.bid=num('bid');
+  payload={base:'CNY',items:[item],target:{[el('mode').value]:num('target')+'%'},places:d,fee:num('fee')+'%',reserve:num('reserve')+'%',pending:['请核对税费与运输条件']};
+  el('err').hidden=true;el('values').hidden=false
+ }catch(e){el('values').hidden=true;set('reason',e.message);el('err').hidden=false}
+}
+const fields=[...document.querySelectorAll('input,select')],defaults=fields.map(x=>x.value);
+function apply(demo){fields.forEach((x,i)=>{x.value=demo?defaults[i]:({mode:'margin',pack:'1',places:'2',cost:'',qty:'',name:'',target:'',bid:''}[x.id]??'0')});el('demo').hidden=!demo;run()}
+el('inputs').addEventListener('input',()=>{el('demo').hidden=true;run()});
+el('sample').onclick=()=>apply(true);
+el('clear').onclick=()=>{apply(false);el('name').focus()};
+el('export').onclick=()=>{
+ if(!payload)return;
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+ link.download='内部订单.json';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+};
+run();
+</script>
+</body></html>

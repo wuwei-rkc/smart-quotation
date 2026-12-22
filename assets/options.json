@@ -1,0 +1,7 @@
+[
+  {"label":"客户自提","item":{"fixed":{}}},
+  {"label":"采购价涨至 9 元","item":{"cost":9}},
+  {"label":"包装改为 0.3 元","item":{"unit_costs":{"包装":"0.30"}}},
+  {"label":"平台收 3%","order":{"fee":"3%"}},
+  {"label":"按成本加成 20%","order":{"target":{"markup":"20%"}}}
+]

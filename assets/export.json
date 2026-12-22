@@ -1,0 +1,9 @@
+{
+  "base":"CNY","currency":"USD","fx":"7.2","fx_note":"模拟汇率，示例使用",
+  "places":3,"reserve":"3%","fee":"2.5%","target":{"margin":"22%"},
+  "items":[{"name":"Enamel pin","spec":"30 mm / Blue","unit":"pcs","qty":1200,
+            "pack":100,"min_buy":10,"loss":"2%","buy_tiers":[[1,138],[20,126],[40,117]],
+            "freight_tiers":[[1,170],[2000,260],[4000,400]],"unit_costs":{"内袋":"0.15"},"fixed":{"制版":300}}],
+  "public":{"seller":"Sample Trading","buyer":"Sample Buyer","number":"DEMO-02",
+            "date":"2026-12-21","shipping":"Freight included for the agreed route","tax_note":"Tax excluded"}
+}

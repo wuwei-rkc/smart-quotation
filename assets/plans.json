@@ -1,0 +1,7 @@
+{
+  "suppliers":[{"label":"供应商乙含另计运输","item":{"cost":"8.30","fixed":{"运费":"1600"}}}],
+  "customers":[
+    {"label":"老客现结示例","target":{"margin":"18%"},"reserve":"2%"},
+    {"label":"批发客户60天示例","target":{"margin":"20%"},"reserve":"5%","credit":{"days":60,"apr":"6%","prepaid":"20%"}}],
+  "alternatives":[{"label":"客户自提","item":{"fixed":{}}},{"label":"简装","item":{"unit_costs":{"包装":"0.30"}}}]
+}

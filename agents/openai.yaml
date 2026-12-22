@@ -1,0 +1,4 @@
+interface:
+  display_name: 商掌柜 · 智能报价与利润测算
+  short_description: 算清保本价、目标成交价和让利空间，生成独立的中英文客户报价单
+  default_prompt: 用 $smart-quotation 核算这笔订单的保本价、目标成交价和砍价后能赚多少，提醒我还漏了哪些费用。

@@ -1,0 +1,7 @@
+{
+  "base":"CNY","target":{"margin":"20%"},"reserve":"5%","fee":"0%",
+  "items":[{"sku":"M-01","name":"保温杯","spec":"500 mL · 雾蓝","unit":"个","qty":3000,"cost":"8.50",
+            "unit_costs":{"包装":"0.60"},"fixed":{"运费":1200},"bid":"10.80"}],
+  "public":{"seller":"示例商行","buyer":"示例客户","number":"DEMO-01","date":"2026-12-21",
+            "shipping":"含普通包装及本单运费","tax_note":"未税报价","delivery":"交期另行确认"}
+}
