@@ -1,8 +1,12 @@
 # 商掌柜 · 智能报价与利润测算
 
-[下载 v2.1.0 安装包](https://github.com/wuwei-rkc/smart-quotation/releases/download/v2.1.0/smart-quotation-2.1.0.zip) · [查看技能说明](SKILL.md)
+**简体中文** · [English](README.en.md)
+
+[下载 v2.1.0 安装包](https://github.com/wuwei-rkc/smart-quotation/releases/download/v2.1.0/smart-quotation-2.1.0.zip) · [技能说明](SKILL.md)
 
 客户还价后，这单还能赚多少？把进货价、数量和物流费用交给商掌柜，就能比较不同成交价下的整单利润，决定怎么回价。
+
+> **使用准备**　报价前先准备数量、单位成本、运费和目标利润率。缺少的费用可以先标为待确认。
 
 ## 试算一笔订单
 
